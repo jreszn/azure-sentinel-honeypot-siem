@@ -1,0 +1,15 @@
+// 04-single-ip-investigation.kql
+// Purpose: Investigate one attacker IP. Shows every failed logon from that
+//          address, enriched with location, newest first.
+// Use:     Change the IP in the let statement to pivot to another source.
+// Tip:     Replace the IP with a placeholder (for example x.x.x.x) before
+//          publishing the repo if you prefer not to show a real address.
+
+let AttackerIP = "149.130.165.12";
+let GeoIPDB_FULL = _GetWatchlist("geoip");
+
+SecurityEvent
+| where IpAddress == AttackerIP
+| where EventID == 4625
+| order by TimeGenerated desc
+| evaluate ipv4_lookup(GeoIPDB_FULL, IpAddress, network)

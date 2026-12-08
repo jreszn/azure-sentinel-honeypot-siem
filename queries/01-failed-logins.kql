@@ -1,0 +1,7 @@
+// 01-failed-logins.kql
+// Purpose: Pull every Windows failed logon (Event ID 4625) from the SecurityEvent table.
+// Table:   SecurityEvent (Windows Security events forwarded by AMA + DCR)
+// Note:    EventID is the column name in SecurityEvent (capital ID).
+
+SecurityEvent
+| where EventID == 4625

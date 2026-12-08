@@ -1,0 +1,12 @@
+// 03-geoip-schema-check.kql
+// Purpose: Confirm which columns the enriched output contains before building
+//          a workbook or project specific fields. getschema lists each column
+//          and its data type, which shows the country, city and coordinate fields
+//          added by ipv4_lookup.
+
+let GeoIPDB_FULL = _GetWatchlist("geoip");
+
+SecurityEvent
+| where EventID == 4625 and isnotempty(IpAddress)
+| evaluate ipv4_lookup(GeoIPDB_FULL, IpAddress, network)
+| getschema

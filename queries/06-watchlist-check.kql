@@ -1,0 +1,7 @@
+// 06-watchlist-check.kql
+// Purpose: Confirm the "geoip" watchlist imported correctly.
+// Expected: About 54,000 rows, with a network column and location columns.
+// Note:    take 10 limits the output so the preview loads quickly.
+
+_GetWatchlist("geoip")
+| take 10

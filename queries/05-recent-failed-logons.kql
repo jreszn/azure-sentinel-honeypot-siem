@@ -1,0 +1,11 @@
+// 05-recent-failed-logons.kql
+// Purpose: Show failed logons from the last 1000 minutes with the fields
+//          needed for triage. Useful for spotting the most recent activity.
+// Note:    ago(1000m) means "1000 minutes before now". Change the value to
+//          widen or narrow the time window (for example ago(24h)).
+
+SecurityEvent
+| where EventID == 4625
+| where TimeGenerated > ago(1000m)
+| project TimeGenerated, Account, Computer, EventID, Activity, IpAddress
+| order by TimeGenerated desc

@@ -1,0 +1,17 @@
+// 02-geoip-enrichment.kql
+// Purpose: Add country, city and coordinates to each failed logon by matching
+//          its source IP against the "geoip" watchlist.
+// Steps:
+//   1. Load the watchlist into a variable.
+//   2. Keep only failed logons that have a source IP.
+//   3. Join each IP to its network range with ipv4_lookup.
+
+// Step 1: load the GeoIP watchlist (about 54,000 network ranges)
+let GeoIPDB_FULL = _GetWatchlist("geoip");
+
+// Steps 2 and 3: enrich failed logons with location data
+SecurityEvent
+| where EventID == 4625 and isnotempty(IpAddress)
+| evaluate ipv4_lookup(GeoIPDB_FULL, IpAddress, network)
+| project TimeGenerated, Account, Computer, IpAddress, country, city, latitude, longitude
+| order by TimeGenerated desc

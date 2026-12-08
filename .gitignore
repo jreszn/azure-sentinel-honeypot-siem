@@ -1,0 +1,26 @@
+# Editor backup and temp files
+*-bk
+*.bak
+*.swp
+*.tmp
+*~
+
+# VS Code local settings
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Secrets and local config
+.env
+*.pem
+*.key
+*.publishsettings
+*.azurerm.tfstate*
+.azure/
+
+# Raw exports and logs
+*.zip
+*.log
