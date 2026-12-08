@@ -73,7 +73,7 @@ All queries used in the lab are saved in [`queries/`](queries/).
 - Imported a GeoIP CSV as a Sentinel watchlist named `geoip`, with about 54,000 network ranges. The source file is in [`watchlists/`](watchlists/).
 - Joined each failed logon's source IP to country, city and coordinates with `ipv4_lookup`.
 
-![Watchlist import](docs/screenshots/08-geoip-watchlist.jpg)
+![Watchlist import](docs/screenshots/08-geoip-enrichment.jpg)
 
 ### 6. Attack map
 
